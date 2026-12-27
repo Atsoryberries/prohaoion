@@ -1,38 +1,51 @@
-# Prohaoion 網站部署包
+# Prohaoion｜日語學習平台（可部署整合版）
 
-這是一個可直接部署的靜態網站起始版，使用原生 HTML/CSS/JavaScript，無需建置指令。
+## 已整合功能
+- 現有粉色手機優先介面及原本學習功能。
+- JLPT N5～N1 四類練習：文字詞彙、文法、閱讀、聽力。
+- 單元練習、模擬測驗、答案解析、錯題重練、成績統計。
+- 本機 localStorage 保存及 JSON 匯出備份。
+- Supabase 電郵註冊／登入、雲端 JSON 學習狀態同步（需依下方步驟設定）。
+- 語音：優先呼叫安全的 Vercel `/api/tts` 神經語音端點；未設定 API 時自動退回瀏覽器日語 SpeechSynthesis。
 
-## 目前版本包含
-- 手機優先介面與桌面置中版面
-- 多個本機學習檔案
-- 每日新詞、複習量、學習時間與 JLPT 設定
-- 基本間隔重複排程（Again / Hard / Good / Easy）
-- 生詞池、錯題集、每日記錄
-- Web Speech 日語語音作為暫時播放方案
-- 本機 localStorage 儲存、JSON 備份匯出
+## 重要：題庫規模與版權
+此版本包含 40 道原創 JLPT 風格示範題（五級各 8 題，涵蓋四類題型），用於完整驗證練習流程；**不是完整考試規模的 N5～N1 題庫，也不是官方歷屆題**。完整 JLPT 題庫需要持續編寫、日語教師校對、題目難度標註與授權確認。不可將此 40 題宣稱為完整題庫。
 
-## 重要限制
-這是第一個可部署的 MVP，不是完整雲端產品。資料目前保存在使用者的瀏覽器中；不同裝置不會自動同步。正式上線前仍需接入 Supabase Auth/資料庫、伺服器端音訊 API、完整授權題庫與測試。不要把任何 API key 寫入前端。
+## 1. 設定 Supabase 雲端登入與同步
+1. 建立 Supabase 專案： https://supabase.com/dashboard
+2. 在 SQL Editor 執行 `supabase/cloud-sync.sql`。
+3. 到 Project Settings → API，複製 Project URL 與 anon/publishable key。
+4. 編輯根目錄 `config.js`，替換 `YOUR_PROJECT_ID` 與 `YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY`。
+5. Authentication → URL Configuration，將你的 Vercel 網址加入 Site URL 及 Redirect URLs，例如 `https://你的專案.vercel.app/**`。
+6. 依需求決定是否啟用 Confirm email。若啟用，註冊後須先收信確認。
+7. 部署後進入「我的」→「雲端帳號與同步」註冊／登入。登入時會載入該帳號的雲端資料；本機變更會延遲約 1.2 秒自動同步，也可按「立即同步」。
 
-## 部署到 Vercel（託管）
-1. 解壓縮 ZIP。
-2. 將 `prohaoion-site` 資料夾內容上傳到一個新的 GitHub repository（例如 `prohaoion`）。
-3. 登入 https://vercel.com/，選 Add New → Project。
-4. Import 你的 GitHub repository。
-5. Framework Preset 選 Other；Build Command 留空；Output Directory 設為 `.`（根目錄）。
-6. 按 Deploy。Vercel 會給你一個 `*.vercel.app` 預覽網址。
+安全：前端只能使用 anon/publishable key；**絕不可把 service_role key 放進 config.js 或任何前端檔案**。RLS 限制每個帳號只能讀寫自己的狀態。這個 MVP 將整份學習狀態存在單一 JSON row，若日後用戶量大，建議拆分為標準化資料表。
 
-## 綁定 prohaoion.com
-1. 先在網域註冊商搜尋並購買 `prohaoion.com`（是否可買、價格及續費價以註冊商結帳頁為準）。
-2. 在 Vercel 專案 Settings → Domains 加入 `prohaoion.com` 和 `www.prohaoion.com`。
-3. 依 Vercel 畫面顯示的 DNS 值，到網域註冊商的 DNS 設定新增 A / CNAME 記錄。不要照抄網路範例 IP；使用你專案畫面顯示的值。
-4. 等待 DNS 驗證及 HTTPS 憑證自動完成。
-5. 設定 `www` 與裸網域其中一個為主要網址並轉址。
+## 2. 啟用神經語音（ElevenLabs，可選）
+1. 建立 ElevenLabs 帳號並確認日語、多語模型與商用授權／費用符合需求。
+2. 在 Vercel 專案 Settings → Environment Variables 加入：
+   - `ELEVENLABS_API_KEY`：你的 API key
+   - `ELEVENLABS_VOICE_ID`：選定日語聲線的 Voice ID
+3. 確認 `api/tts.js` 已隨專案部署，重新部署 Vercel。
+4. 在網站「我的」→「日語語音設定」測試。API 未設定或不可用時會退回裝置日語語音。
 
-官方文件：
-- https://vercel.com/docs/git
-- https://vercel.com/docs/domains/working-with-domains/add-a-domain
-- https://vercel.com/docs/domains/set-up-custom-domain
+神經語音服務通常有免費額度／用量限制及可能的付費；費用依供應商當前方案而定。不要把 API key 寫進 `config.js`。
 
-## 下一階段：雲端帳號與同步
-`supabase/schema.sql` 是資料庫起始 schema。建立 Supabase 專案後，先在 SQL Editor 執行 schema，再實作前端登入與資料同步。啟用 RLS 後，只允許使用者讀寫自己的資料。Supabase URL 與 anon/publishable key 可以作為公開前端設定；service_role key 絕不可放進瀏覽器。
+## 3. 部署到 Vercel
+- 將 `prohaoion-site` 資料夾內的所有內容（包括 `api/`、`config.js`、`supabase/`）上傳到 GitHub repository 根目錄。
+- Vercel Import 該 repository；Framework Preset 選 Other，Build Command 留空，Output Directory 設 `.`。
+- 部署成功後測試題庫、註冊登入、跨裝置同步、語音。
+
+## 4. 首次使用／資料安全
+- 登入雲端前，先在舊裝置匯出 JSON 備份。
+- 登入時若雲端已有狀態，會以雲端狀態載入目前裝置；若雲端沒有資料，會將目前本機狀態上傳。
+- 不同裝置同時編輯時，這個簡化版採最後一次同步覆蓋；正式多人產品應增加版本控制／衝突合併。
+- 使用 Vercel HTTPS 網址，勿以 file:// 直接開啟，否則登入與 API 路由不會正常運作。
+
+## 目錄
+- `index.html`：網站前端
+- `config.js`：Supabase 公開設定（需自行填入）
+- `api/tts.js`：Vercel 神經語音代理端點
+- `supabase/cloud-sync.sql`：雲端同步資料表與 RLS
+- `supabase/schema.sql`：早期詞彙資料 schema（非本次雲端 JSON 同步必需）
