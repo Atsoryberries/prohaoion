@@ -2,7 +2,6 @@
 
 ## 已整合功能
 - 現有粉色手機優先介面及原本學習功能。
-- 新增 100 個實用日語詞彙，附中文意思、假名與例句，可在新詞學習中練習。
 - JLPT N5～N1 四類練習：文字詞彙、文法、閱讀、聽力。
 - 單元練習、模擬測驗、答案解析、錯題重練、成績統計。
 - 本機 localStorage 保存及 JSON 匯出備份。
@@ -46,8 +45,20 @@
 
 ## 目錄
 - `index.html`：網站前端
-- `vocabulary.js`：擴充詞彙（中文意思、假名與例句）
 - `config.js`：Supabase 公開設定（需自行填入）
 - `api/tts.js`：Vercel 神經語音代理端點
 - `supabase/cloud-sync.sql`：雲端同步資料表與 RLS
 - `supabase/schema.sql`：早期詞彙資料 schema（非本次雲端 JSON 同步必需）
+
+
+## 40,000 詞典整合（資料匯入就緒）
+
+本版加入詞典搜尋、假名／羅馬拼音顯示、發音及加入生詞池功能，已收錄 40,000 筆繁體中文詞條。資料選取優先保留常用詞、JLPT 社群標籤詞彙及高頻詞；未有可靠 JLPT 標籤者標為「未分級」。
+
+### 匯入完整詞庫
+1. 取得可合法再散布、完成繁體中文校訂的日語詞庫。
+2. 依 `data/README.md` 格式整理成 `data/vocabulary-40000.json`。
+3. 執行 `python scripts/validate-vocabulary.py` 檢查必填欄位、重複詞及級別。
+4. 將 JSON 一併上傳 GitHub，Vercel 重新部署後即可載入。
+
+未有可靠 JLPT 標籤的詞條請標為「未分級」。請保留 `DATA-LICENSES.md` 的來源與授權聲明。`config.js` 請沿用你自己的 Supabase 設定，不要用 ZIP 內的示範設定覆蓋。
