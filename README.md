@@ -62,3 +62,6 @@
 4. 將 JSON 一併上傳 GitHub，Vercel 重新部署後即可載入。
 
 未有可靠 JLPT 標籤的詞條請標為「未分級」。請保留 `DATA-LICENSES.md` 的來源與授權聲明。`config.js` 請沿用你自己的 Supabase 設定，不要用 ZIP 內的示範設定覆蓋。
+
+### 詞條例句
+詞庫支援選填的 `exampleJa` 與 `exampleZh`；詞典搜尋和學習卡片會顯示有提供的日文例句、繁體中文翻譯及例句播放按鈕。沒有例句的詞條會明確標示尚無資料。**目前 40,000 筆 Tomoshi 詞條沒有附例句**，不要把其他來源或自行編寫的句子標示為 Tomoshi 內容。新增例句時，請依 `DATA-LICENSES.md` 記錄來源與授權。
