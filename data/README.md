@@ -12,14 +12,14 @@ JSON 可為陣列，或 `{ "words": [...] }`。每筆物件格式：
 
 也支援陣列格式：`[日文, 繁體中文釋義, 日文例句, JLPT, 假名, 羅馬拼音, 詞性, 繁體中文例句翻譯]`。
 
-目前收錄的 40,000 筆 Tomoshi 詞條原本沒有例句欄位；Tomoshi 開放資料庫不包含這些例句。已配對的例句來自 OpenJLPT／Oboe-Japanese 彙整的 Tatoeba 資料，繁體中文由原中文譯文或英文轉接／機器翻譯再轉換字形而來。示範詞彙的例句僅作介面示範，不能視為 Tomoshi 提供。請在 `DATA-LICENSES.md` 保留來源與授權。
+目前收錄的 40,000 筆 Tomoshi 詞條原本沒有例句欄位；Tomoshi 開放資料庫不包含這些例句。已配對的例句透過 Tatoeba 日文詞形索引和 Oboe-Japanese 的 Tatoeba 翻譯資料整理；繁體中文由原中文譯文或英文轉接／機器翻譯再轉換字形而來。程式會核對句子 ID 及日文原句，不符合者略過。示範詞彙的例句僅作介面示範，不能視為 Tomoshi 提供。請在 `DATA-LICENSES.md` 保留來源與授權。
 
-要重新產生詞庫，可下載 [OpenJLPT 資料包](https://github.com/evanclan/OpenJLPT/releases/download/v0.3.0/openjlpt-data.zip) 和 [Oboe-Japanese 中文翻譯 JSONL](https://raw.githubusercontent.com/RicardoZh4346/Oboe-Japanese/e1112d6b3fc272fe456343270a5bc347e08efbca/Scripts/JLPTData/example-translations-zh.jsonl)，安裝 OpenCC 後執行：
+要重新產生詞庫，從 Tatoeba 下載 `jpn_indices.tar.bz2`，並下載 [Oboe-Japanese 中文翻譯 JSONL](https://raw.githubusercontent.com/RicardoZh4346/Oboe-Japanese/e1112d6b3fc272fe456343270a5bc347e08efbca/Scripts/JLPTData/example-translations-zh.jsonl)，安裝 OpenCC 後執行：
 
 ```sh
 python scripts/enrich-vocabulary-examples.py \
-  --openjlpt-zip /path/to/openjlpt-data.zip \
+  --jpn-indices-tar /path/to/jpn_indices.tar.bz2 \
   --translations /path/to/example-translations-zh.jsonl
 ```
 
-此步驟會更新 `data/vocabulary-40000.json`；程式會核對 Tatoeba 句子 ID 與日文原句，並用 OpenCC `s2twp` 轉成繁體中文。
+此步驟會更新 `data/vocabulary-40000.json`；程式以索引中的詞典形比對詞條，只採用句子 ID 和日文原句都能核對的配對，並用 OpenCC `s2twp` 轉成繁體中文。

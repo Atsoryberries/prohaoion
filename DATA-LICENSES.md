@@ -22,13 +22,15 @@ JLPT 標籤是社群估計，非 JLPT 官方詞彙清單。Tomoshi 開放資料�
 
 ## Tatoeba 例句與繁體中文翻譯
 
-- 例句資料：Tatoeba，透過 OpenJLPT 詞彙例句及 Oboe-Japanese 的翻譯資料配對；每筆保留 `exampleSentenceId`，連到 Tatoeba 句子與貢獻者頁面。
+- 例句資料：Tatoeba 日文詞形索引 `jpn_indices` 用於比對詞條；Tatoeba 句子 ID 與 Oboe-Japanese 的翻譯資料用於取得可核實的日文句子／中文譯文配對。每筆保留 `exampleSentenceId`，連到 Tatoeba 句子與貢獻者頁面。
 - Tatoeba 句子授權：CC BY 2.0 FR；署名 Tatoeba contributors，並保留句子 ID／來源連結。
 - 配對與翻譯整理：Oboe-Japanese，由 RicardoZh4346 維護；`Scripts/JLPTData/example-translations-zh.jsonl`，資料版本 `2026-09-21`，來源提交 `e1112d6b3fc272fe456343270a5bc347e08efbca`。此衍生資料以 CC BY-SA 4.0 發布，需署名並採相同方式分享。
-- 詞條／例句來源：OpenJLPT by evanclan，版本 v0.3.0，CC BY-SA 4.0；其詞彙例句來源包含 Tatoeba。
+- 衍生詞條／譯文資料：OpenJLPT by evanclan 與 Oboe-Japanese，依各自 CC BY-SA 4.0 聲明署名並遵守相同方式分享。
 - 翻譯來源保留在 `exampleTranslationSource` 和 `exampleTranslationStatus`：包括 Tatoeba 直接中譯、Tatoeba 英文轉接中譯、人工審校，以及 Helsinki-NLP OPUS-MT 英翻中機器翻譯。機器翻譯未經逐句人工校對，網站會明確標示。
 - 繁體字轉換：使用 OpenCC `s2twp` 將來源簡體中文轉為繁體中文；此為字形／用語轉換，不代表另行人工校訂。
 - 模型資訊：英文轉中文翻譯使用 Helsinki-NLP `opus-mt-en-zh`，Apache-2.0；來源版本與模型雜湊記錄於 Oboe-Japanese 翻譯資料 metadata。
 - 翻譯資料檔 SHA-256：`b175ead4fda3e611776a07b9961b3d926a2e1a7e14c9e4d71b49d091506dc23f`。
 
 本詞庫的衍生資料遵守 CC BY-SA 4.0；再散布時需保留上述署名與授權。來源不是 Tomoshi，且機器翻譯內容可能有誤。
+
+目前詞庫有 7,853 筆含例句詞條；覆蓋率受可核實的句子配對與詞形索引範圍限制，未匹配的詞條刻意保留空白。
